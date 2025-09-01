@@ -1,0 +1,225 @@
+/* Navbar Styles - RYNO INK Theme */
+.navbar {
+  width: 100%;
+  background: var(--gradient-surface);
+  border: 3px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 
+              0 0 0 1px rgba(32, 178, 170, 0.3),
+              inset 0 1px 0 rgba(255, 215, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navbar-logo {
+  flex-shrink: 0;
+  margin-right: auto;
+  padding-left: var(--space-md);
+}
+
+.navbar-logo a {
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  color: var(--color-text);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+.navbar-brand:hover {
+  color: var(--color-secondary);
+  transform: translateY(-2px);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(32, 178, 170, 0.5);
+}
+
+.navbar-nav {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.nav-link {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: block;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+.nav-link:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--color-secondary);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.nav-link:active {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+/* Smooth scrolling enhancement */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scroll animation for better performance */
+.nav-link[href^="#"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link[href^="#"]:active {
+  transform: scale(0.95);
+}
+
+/* Hamburger menu button */
+.navbar-toggle {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-sm);
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+/* Hamburger icon */
+.hamburger {
+  width: 24px;
+  height: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+/* Simple hamburger animation - just hide middle line and adjust spacing */
+.hamburger.open {
+  justify-content: center;
+}
+
+.hamburger.open .hamburger-line:nth-child(1) {
+  margin-bottom: -2px;
+}
+
+.hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hamburger.open .hamburger-line:nth-child(3) {
+  margin-top: -2px;
+}
+
+/* Mobile menu open state */
+.navbar-nav.open {
+  display: flex;
+  margin-top: 8px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  background: var(--gradient-surface);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive container - scales up for larger screens */
+@media (min-width: 576px) {
+  .navbar-container {
+    padding: 12px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar-container {
+    padding: 12px 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-container {
+    max-width: 100%;
+    padding: 12px 0;
+  }
+}
+
+@media (min-width: 1300px) {
+  .navbar-container {
+    padding: 8px 0;
+  }
+  
+  /* Show navigation on large desktop and up */
+  .navbar-nav {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    gap: 20px;
+    position: static;
+    background: none;
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .navbar-toggle {
+    display: none;
+  }
+  
+  .nav-link {
+    padding: 12px 20px;
+    white-space: nowrap;
+  }
+}

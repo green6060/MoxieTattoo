@@ -1,0 +1,273 @@
+/* Directions Page Styles - RYNO INK Theme */
+.directions-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--gradient-background);
+  color: var(--color-text);
+  position: relative;
+}
+
+/* Baroque-style background pattern */
+.directions-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(32, 178, 170, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.directions-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  padding: 3rem;
+  border: 3px solid var(--color-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(32, 178, 170, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* Ornate border effect */
+.directions-container::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  background: var(--gradient-primary);
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0.2;
+}
+
+.directions-content {
+  display: grid;
+  gap: 3rem;
+}
+
+.location-info, .hours-section, .directions-section, .map-placeholder {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 2px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ornate border effect for sections */
+.location-info::before, .hours-section::before, .directions-section::before, .map-placeholder::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: var(--gradient-primary);
+  border-radius: 16px;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.location-info h2, .hours-section h2, .directions-section h2, .map-placeholder h2 {
+  color: var(--color-text);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.address {
+  margin-bottom: 2rem;
+}
+
+.address p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.contact-info h3 {
+  color: var(--color-text);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-info p {
+  margin: 0.5rem 0;
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.day {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.day:last-child {
+  border-bottom: none;
+}
+
+.day span {
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.day span:first-child {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.transportation {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.transport-option h3 {
+  color: var(--color-text);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.transport-option p {
+  color: var(--color-text);
+  line-height: 1.6;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.map-container {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  border: 2px solid var(--color-border);
+  position: relative;
+}
+
+/* Ornate border effect for map */
+.map-container::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.map-container p {
+  margin: 0.5rem 0;
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.booking-note {
+  background: rgba(255, 215, 0, 0.1);
+  border: 2px solid var(--color-border-gold);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 1rem;
+  position: relative;
+}
+
+/* Ornate border effect for booking note */
+.booking-note::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: var(--gradient-primary);
+  border-radius: 16px;
+  z-index: -1;
+  opacity: 0.2;
+}
+
+.booking-note h3 {
+  color: var(--color-text);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.booking-note p {
+  margin: 1rem 0;
+  color: var(--color-text);
+  line-height: 1.6;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.booking-note strong {
+  color: var(--color-text);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .directions-page {
+    padding: 1rem;
+  }
+  
+  .directions-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .location-info, .hours-section, .directions-section, .map-placeholder {
+    padding: 1.5rem;
+  }
+  
+  .location-info h2, .hours-section h2, .directions-section h2, .map-placeholder h2 {
+    font-size: 1.5rem;
+  }
+  
+  .day {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .map-container {
+    padding: 2rem 1rem;
+  }
+}

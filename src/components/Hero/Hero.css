@@ -1,0 +1,193 @@
+/* Hero Styles - RYNO INK Theme */
+.hero {
+  width: 100%;
+  height: 70vh;
+  background: var(--gradient-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Baroque-style background pattern */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(32, 178, 170, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.button-container {
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px solid var(--color-border);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(32, 178, 170, 0.3);
+  width: 100%;
+  height: 65%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Ornate border effect */
+.button-container::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.artist-name {
+  color: var(--color-text);
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+  word-wrap: break-word;
+  hyphens: auto;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+.artist-tagline {
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin: 0 0 2rem 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  opacity: 0.9;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+.booking-button {
+  background: var(--gradient-primary);
+  border: 2px solid var(--color-border-gold);
+  color: var(--color-background);
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.booking-button:hover::before {
+  left: 100%;
+}
+
+.booking-button:hover {
+  background: var(--gradient-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(32, 178, 170, 0.4);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 575px) {
+  .hero {
+    min-height: 50vh;
+  }
+  
+  .button-container {
+    padding: 1rem;
+  }
+  
+  .artist-name {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+  }
+  
+  .artist-tagline {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .booking-button {
+    font-size: 1rem;
+    padding: 12px 24px;
+  }
+}
+
+/* Tablet improvements */
+@media (min-width: 768px) {
+  .hero {
+    min-height: 70vh;
+  }
+  
+  .artist-name {
+    font-size: 4rem;
+  }
+  
+  .artist-tagline {
+    font-size: 1.4rem;
+  }
+}
+
+/* Desktop improvements */
+@media (min-width: 1300px) {
+  .hero {
+    min-height: 80vh;
+  }
+  
+  .artist-name {
+    font-size: 4.5rem;
+  }
+  
+  .artist-tagline {
+    font-size: 1.5rem;
+  }
+}

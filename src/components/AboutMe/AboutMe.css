@@ -1,0 +1,140 @@
+/* About Me Styles - RYNO INK Theme */
+.about-me {
+  padding: 4rem 2rem;
+  background: var(--gradient-surface);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
+  position: relative;
+}
+
+/* Baroque-style decorative border */
+.about-me::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-primary);
+  opacity: 0.5;
+}
+
+.about-me::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-primary);
+  opacity: 0.5;
+}
+
+.about-me-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.about-me-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-me-text {
+  text-align: left;
+}
+
+.about-me-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+}
+
+.about-me-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.stat {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  border: 2px solid var(--color-border);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ornate border effect for stats */
+.stat::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: var(--gradient-primary);
+  border-radius: 16px;
+  z-index: -1;
+  opacity: 0.2;
+}
+
+.stat h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--color-text);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.3);
+  font-family: 'Cinzel', serif;
+}
+
+.stat p {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .about-me {
+    padding: 2rem 1rem;
+  }
+  
+  .about-me-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .about-me-text p {
+    font-size: 1rem;
+  }
+  
+  .about-me-stats {
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .stat {
+    flex: 1;
+    padding: 1rem;
+  }
+  
+  .stat h3 {
+    font-size: 2rem;
+  }
+}
