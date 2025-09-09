@@ -1,46 +1,18 @@
-import { Routes, Route, Link } from "react-router-dom";
-import {
-  Layout,
-  Navbar,
-  Hero,
-  AboutMe,
-  Reviews,
-  Aftercare,
-  Events,
-  Directions,
-} from "./components";
+import { Layout, Navbar, Hero, Portfolio, ParallaxSection } from "./components";
 
 function App() {
   return (
     <Layout>
       <Navbar />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <Hero />
-              <AboutMe />
-              <Reviews />
-              {/* <Events /> */}
-            </>
-          }
-        />
-        <Route path="/aftercare" element={<Aftercare />} />
-        <Route path="/directions" element={<Directions />} />
-        <Route
-          path="*"
-          element={
-            <div style={{ textAlign: "center", padding: "100px 20px" }}>
-              <h1>404 - Page Not Found</h1>
-              <p>The page you're looking for doesn't exist.</p>
-              <Link to="/" style={{ color: "#667eea", textDecoration: "none" }}>
-                ← Back to Home
-              </Link>
-            </div>
-          }
-        />
-      </Routes>
+      <Hero />
+      <Portfolio />
+      <ParallaxSection
+        title="Ready to Start Your Journey?"
+        subtitle="Every tattoo tells a story. Let's create yours together with custom designs that reflect your unique personality and vision."
+        ctaText="View Portfolio"
+        ctaLink="#artist-portfolio"
+        backgroundImage="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+      />
     </Layout>
   );
 }

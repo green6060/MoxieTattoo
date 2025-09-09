@@ -1,17 +1,51 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.pageYOffset;
+      // Calculate progress from 0 to 1 over 200px of scroll
+      const progress = Math.min(scrollTop / 200, 1);
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
+    <nav
+      className="navbar"
+      style={{
+        background: `rgba(107, 91, 71, ${scrollProgress * 0.9})`,
+        backdropFilter: `blur(${scrollProgress * 10}px)`,
+        boxShadow:
+          scrollProgress > 0
+            ? `0 4px 20px rgba(0, 0, 0, ${
+                scrollProgress * 0.5
+              }), 0 0 0 1px rgba(107, 91, 71, ${
+                scrollProgress * 0.3
+              }), inset 0 1px 0 rgba(184, 160, 130, ${scrollProgress * 0.1})`
+            : "none",
+        border: `3px solid rgba(107, 91, 71, ${scrollProgress * 0.6})`,
+      }}
+    >
+      <div
+        className="navbar-container"
+        style={{
+          background: `rgba(0, 0, 0, ${0.1 - scrollProgress * 0.1})`,
+          backdropFilter: `blur(${5 - scrollProgress * 5}px)`,
+        }}
+      >
         <div className="navbar-logo">
           <Link to="/">
             <h1 className="navbar-brand">MoxieTattoo</h1>

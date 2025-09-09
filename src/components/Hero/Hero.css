@@ -1,78 +1,61 @@
-/* Hero Styles - RYNO INK Theme */
+/* Hero Styles - Muted Earth Tones Theme with Parallax */
 .hero {
   width: 100%;
-  height: 70vh;
-  background: var(--gradient-background);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100vh;
   position: relative;
   overflow: hidden;
+  border-bottom: 3px solid var(--color-border);
 }
 
-/* Baroque-style background pattern */
-.hero::before {
-  content: '';
+.hero-background {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
-    radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 70% 70%, rgba(32, 178, 170, 0.05) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-around;
-  padding: 0;
-  margin: 0;
-  height: 100%;
-  width: 100%;
-  position: relative;
   z-index: 1;
 }
 
-.button-container {
-  background: rgba(0, 0, 0, 0.7);
-  border: 3px solid var(--color-border);
-  backdrop-filter: blur(15px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(32, 178, 170, 0.3);
+.parallax-image {
   width: 100%;
-  height: 65%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-around;
-  text-align: center;
-  padding: 2rem;
-  position: relative;
+  height: 150%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  background-image: url('https://picsum.photos/1920/1080?random=3');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  filter: brightness(0.6) contrast(1.1);
+  transform: translateY(-10%);
+  transition: transform 0.1s ease-out;
 }
 
-/* Ornate border effect */
-.button-container::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -6px;
-  right: -6px;
-  bottom: -6px;
-  background: var(--gradient-primary);
-  border-radius: 12px;
-  z-index: -1;
-  opacity: 0.3;
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
 }
+
+.hero-text {
+  padding: 3rem 2rem;
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+}
+
 
 .artist-name {
   color: var(--color-text);
   font-size: 3.5rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(184, 160, 130, 0.4);
   word-wrap: break-word;
   hyphens: auto;
   letter-spacing: 3px;
@@ -81,10 +64,10 @@
 }
 
 .artist-tagline {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   font-size: 1.3rem;
   line-height: 1.6;
-  margin: 0 0 2rem 0;
+  margin: 0;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
   opacity: 0.9;
   letter-spacing: 1px;
@@ -92,57 +75,28 @@
   font-family: 'Cinzel', serif;
 }
 
-.booking-button {
-  background: var(--gradient-primary);
-  border: 2px solid var(--color-border-gold);
-  color: var(--color-background);
-  padding: 15px 30px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-  text-decoration: none;
-  display: inline-block;
-  font-family: 'Cinzel', serif;
-  position: relative;
-  overflow: hidden;
-}
-
-.booking-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.booking-button:hover::before {
-  left: 100%;
-}
-
-.booking-button:hover {
-  background: var(--gradient-secondary);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(32, 178, 170, 0.4);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+/* Parallax scroll effect */
+@media (prefers-reduced-motion: no-preference) {
+  .parallax-image {
+    will-change: transform;
+  }
 }
 
 /* Mobile-specific improvements */
 @media (max-width: 575px) {
   .hero {
-    min-height: 50vh;
+    height: 100vh;
   }
   
-  .button-container {
-    padding: 1rem;
+  .parallax-image {
+    background-attachment: scroll; /* Disable parallax on mobile for performance */
+    height: 100%;
+    transform: none;
+  }
+  
+  .hero-text {
+    padding: 2rem 1.5rem;
+    margin: 0 1rem;
   }
   
   .artist-name {
@@ -153,21 +107,11 @@
   
   .artist-tagline {
     font-size: 1.1rem;
-    margin-bottom: 1rem;
-  }
-  
-  .booking-button {
-    font-size: 1rem;
-    padding: 12px 24px;
   }
 }
 
 /* Tablet improvements */
 @media (min-width: 768px) {
-  .hero {
-    min-height: 70vh;
-  }
-  
   .artist-name {
     font-size: 4rem;
   }
@@ -179,15 +123,68 @@
 
 /* Desktop improvements */
 @media (min-width: 1300px) {
-  .hero {
-    min-height: 80vh;
-  }
-  
   .artist-name {
     font-size: 4.5rem;
   }
   
   .artist-tagline {
     font-size: 1.5rem;
+  }
+}
+
+/* CTA Button Styles */
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-primary, #6b5b47) 0%, var(--color-secondary, #b8a082) 100%);
+  color: white;
+  padding: 18px 40px;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid transparent;
+  font-family: 'Cinzel', serif;
+  position: relative;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 
+              0 0 0 1px rgba(184, 160, 130, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(184, 160, 130, 0.5);
+}
+
+.cta-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Large screens - enhance parallax effect */
+@media (min-width: 1920px) {
+  .parallax-image {
+    height: 180%;
+    transform: translateY(-20%);
   }
 }
